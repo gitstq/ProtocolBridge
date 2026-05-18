@@ -1,0 +1,64 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  age: Int
+  createdAt: DateTime
+  isActive: Boolean!
+  role: UserRole!
+}
+
+enum UserRole {
+  ADMIN
+  USER
+  GUEST
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+  PENDING
+}
+
+type Post {
+  id: ID!
+  title: String!
+  content: String!
+  author: User!
+  publishedAt: DateTime
+  tags: [String!]!
+  status: Status!
+}
+
+type Query {
+  users: [User!]!
+  user(id: ID!): User
+  posts: [Post!]!
+  post(id: ID!): Post
+  activeUsers: [User!]!
+}
+
+type Mutation {
+  createUser(input: CreateUserInput!): User!
+  updateUser(id: ID!, input: UpdateUserInput!): User!
+  deleteUser(id: ID!): Boolean!
+  publishPost(id: ID!): Post!
+}
+
+input CreateUserInput {
+  name: String!
+  email: String!
+  age: Int
+  role: UserRole = USER
+}
+
+input UpdateUserInput {
+  name: String
+  email: String
+  age: Int
+  isActive: Boolean
+}
+
+scalar DateTime
+scalar JSON
+scalar Upload
